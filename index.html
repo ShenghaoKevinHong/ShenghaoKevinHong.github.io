@@ -12,157 +12,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  color-scheme: light only;
-  --ink:#000000;   --body:#111111;  --paper:#FFFFFF;
-  --deep:#2A5F62;  --teal:#46807F;  --aqua:#8CC1B9;
-  --mist:#DDE3E1;  --muted:#5A6B6D;
-  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
-  --text:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-  --wrap:1080px;
-}
-*{box-sizing:border-box}
-html,body{background:#FFFFFF}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;color:var(--body);font-family:var(--text);font-size:16px;line-height:1.65}
-a{color:var(--deep);text-underline-offset:3px}
-a:hover{color:var(--ink)}
-a:focus-visible,summary:focus-visible{outline:2px solid var(--deep);outline-offset:3px}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:var(--display);text-transform:uppercase;color:var(--ink);line-height:1.02;margin:0;font-weight:700;letter-spacing:.01em}
-.mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-
-/* nav */
-header.nav{position:sticky;top:0;z-index:10;background:#FFFFFF;border-bottom:1px solid var(--mist)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
-.brand{font-family:var(--display);font-weight:700;font-size:20px;text-transform:uppercase;color:var(--ink);text-decoration:none;letter-spacing:.04em;white-space:nowrap}
-.nav nav{display:flex;gap:20px;overflow-x:auto}
-.nav nav a{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--body);text-decoration:none;white-space:nowrap;padding:6px 0;border-bottom:2px solid transparent}
-.nav nav a:hover{border-bottom-color:var(--teal)}
-
-/* hero */
-.hero{position:relative;border-bottom:1px solid var(--mist);overflow:hidden}
-#field{position:absolute;inset:0;width:100%;height:100%;display:block}
-.scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.86) 42%,rgba(255,255,255,0) 78%)}
-[id]{scroll-margin-top:72px}
-.hero .wrap{position:relative;padding-top:88px;padding-bottom:72px}
-.hero h1{font-size:clamp(56px,13vw,132px)}
-.hero .aka{font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:10px}
-.hero .lead{max-width:36em;font-size:clamp(17px,2.2vw,20px);line-height:1.5;margin:24px 0 0;color:var(--body)}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:11px 16px;border:1px solid var(--deep);color:var(--deep);background:#FFFFFF}
-.btn.solid{background:var(--deep);color:#FFFFFF}
-.btn:hover{background:var(--teal);border-color:var(--teal);color:#FFFFFF}
-.caption{position:relative;font-family:var(--mono);font-size:11px;color:var(--muted);padding:0 24px 12px;max-width:var(--wrap);margin:0 auto}
-.caption span{background:#FFFFFF;padding:2px 6px 2px 0}
-
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--mist)}
-.stat{padding:22px 24px;border-left:1px solid var(--mist)}
-.stat:first-child{border-left:0}
-.stat b{display:block;font-family:var(--display);font-size:40px;line-height:1;color:var(--deep);font-weight:700}
-.stat span{display:block;font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:8px;line-height:1.45}
-
-/* sections */
-section{padding:72px 0;border-bottom:1px solid var(--mist)}
-.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:32px}
-.sec-head .num{font-family:var(--mono);font-size:13px;color:var(--teal)}
-.sec-head h2{font-size:clamp(34px,6vw,52px)}
-.sec-intro{max-width:44em;margin:-12px 0 32px;color:var(--body)}
-
-/* cards */
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.card{display:block;text-decoration:none;color:inherit;border:1px solid var(--mist);background:#FFFFFF;transition:border-color .15s ease}
-.card:hover{border-color:var(--teal);color:inherit}
-.strip{height:64px}
-.s1{background:linear-gradient(100deg,#2A5F62 0%,#46807F 45%,#8CC1B9 100%)}
-.s2{background:linear-gradient(100deg,#DDE3E1 0%,#8CC1B9 50%,#2A5F62 100%)}
-.s3{background:repeating-linear-gradient(90deg,#46807F 0 14px,#8CC1B9 14px 28px)}
-.s4{background:radial-gradient(circle at 20% 50%,#2A5F62 0 18%,#46807F 19% 40%,#8CC1B9 41% 70%,#DDE3E1 71%)}
-.s5{background:linear-gradient(180deg,#8CC1B9 0 50%,#46807F 50% 100%)}
-.s6{background:repeating-linear-gradient(135deg,#DDE3E1 0 10px,#8CC1B9 10px 20px)}
-.s7{background:linear-gradient(100deg,#2A5F62 0 30%,#DDE3E1 30% 34%,#46807F 34% 100%)}
-.s8{background:repeating-linear-gradient(0deg,#DDE3E1 0 6px,#46807F 6px 8px)}
-.card .in{padding:18px 20px 20px}
-.card .id{font-family:var(--mono);font-size:11px;color:var(--teal);letter-spacing:.06em}
-.card h3{font-size:26px;margin:6px 0 8px}
-.card p{margin:0;font-size:14.5px;line-height:1.5}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.tags span{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--deep);border:1px solid var(--mist);padding:3px 7px}
-
-/* reports */
-.report{padding:48px 0;border-top:1px solid var(--mist)}
-.report:first-of-type{border-top:0;padding-top:0}
-.report .id{font-family:var(--mono);font-size:12px;color:var(--teal);letter-spacing:.06em}
-.report h3{font-size:clamp(30px,5vw,42px);margin:6px 0 6px}
-.report .meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:20px}
-.spec{border:1px solid var(--mist);border-left:3px solid var(--deep);margin:0 0 24px;padding:6px 0;font-family:var(--mono);font-size:12.5px;line-height:1.55}
-.spec div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:7px 16px}
-.spec div+div{border-top:1px solid var(--mist)}
-.spec dt{color:var(--teal);text-transform:uppercase;letter-spacing:.06em;font-size:11.5px}
-.spec dd{margin:0;color:var(--body)}
-.imrc{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 40px}
-.imrc h4{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--deep);margin:16px 0 6px}
-.imrc p,.imrc ul{margin:0 0 8px;font-size:15px}
-.imrc ul{padding-left:18px}
-.imrc li{margin-bottom:5px}
-.note{font-family:var(--mono);font-size:11.5px;color:var(--muted);border-top:1px dashed var(--mist);padding-top:12px;margin-top:18px}
-table.res{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px;margin:8px 0 12px}
-table.res th,table.res td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--mist);vertical-align:top}
-table.res th{color:var(--teal);font-weight:500;text-transform:uppercase;font-size:11px;letter-spacing:.06em}
-table.res td.v{color:var(--deep);font-weight:500;white-space:nowrap}
-
-/* experience */
-.xp{display:grid;grid-template-columns:170px 1fr;gap:6px 28px;padding:18px 0;border-top:1px solid var(--mist)}
-.xp:first-of-type{border-top:0}
-.xp .when{font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:3px}
-.xp h3{font-family:var(--text);text-transform:none;font-size:16.5px;font-weight:600;letter-spacing:0;line-height:1.35}
-.xp .org{font-size:14.5px;color:var(--muted);margin:2px 0 6px}
-.xp p{margin:0;font-size:15px}
-.cols{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 40px}
-.skill h4{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--deep);margin:0 0 6px}
-.skill p{margin:0;font-size:15px}
-.about p{max-width:44em}
-.contact{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-footer{padding:28px 0 40px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
-
-@media (max-width:760px){
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .stat:nth-child(3){border-left:0}
-  .stat:nth-child(n+3){border-top:1px solid var(--mist)}
-  .grid,.imrc,.cols{grid-template-columns:1fr}
-  .xp{grid-template-columns:1fr}
-  .hero .wrap{padding-top:48px;padding-bottom:200px}
-  .scrim{background:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.92) 62%,rgba(255,255,255,0) 82%)}
-  .nav nav{gap:16px}
-  .nav nav a.wide{display:none}
-  section{padding:52px 0}
-  .spec div{grid-template-columns:92px 1fr}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .card{transition:none}
-}
-</style>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top">Kevin Hong</a>
-    <nav aria-label="Sections">
-      <a href="#projects">Projects</a>
-      <a class="wide" href="#reports">Reports</a>
-      <a class="wide" href="#experience">Experience</a>
-      <a href="#about">About</a>
-      <a href="cv.pdf">CV</a>
+    <a class="brand" href="/">Kevin Hong</a>
+    <nav aria-label="Site">
+      <a href="/#projects">Projects</a>
+      <a href="/experience/">Experience</a>
+      <a href="/about/">About</a>
     </nav>
   </div>
 </header>
 
-<main id="top">
+<main>
 
 <div class="hero">
   <canvas id="field" aria-hidden="true"></canvas>
@@ -174,7 +39,7 @@ footer{padding:28px 0 40px;font-family:var(--mono);font-size:11.5px;color:var(--
     <p class="lead">I build simulations and the models that learn from them. My work joins computational fluid dynamics, statistical shape modeling, machine learning surrogates, and state estimation for autonomous systems.</p>
     <div class="cta">
       <a class="btn solid" href="#projects">View projects</a>
-      <a class="btn" href="cv.pdf">CV (PDF)</a>
+      <a class="btn" href="/experience/">Experience</a>
       <a class="btn" href="mailto:sh3874@columbia.edu">Email</a>
     </div>
   </div>
@@ -195,335 +60,73 @@ footer{padding:28px 0 40px;font-family:var(--mono);font-size:11.5px;color:var(--
     <div class="sec-head"><span class="num">01</span><h2>Projects</h2></div>
     <p class="sec-intro">Each project opens to a short technical report with the same specification block: solver, mesh, physics, compute, and validation.</p>
     <div class="grid">
-      <a class="card" href="#p01"><div class="strip s1"></div><div class="in">
-        <div class="id">P01 · CARDIAC MODELING</div>
+      <a class="card" href="/projects/left-atrium/"><div class="strip s1"></div><div class="in">
+        <div class="pid">P01 · CARDIAC MODELING</div>
         <h3>Left atrium shape and wall thickness model</h3>
         <p>Appendage area missed by registration cut from a 49% median to 0%. Folded wall elements cut from 4.21% to 0.038%.</p>
         <div class="tags"><span>Shape modeling</span><span>svMultiPhysics</span><span>HPC</span></div>
+        <span class="more">Read the report →</span>
       </div></a>
-      <a class="card" href="#p02"><div class="strip s2"></div><div class="in">
-        <div class="id">P02 · SURROGATE MODELING</div>
+      <a class="card" href="/projects/airfoil-surrogate/"><div class="strip s2"></div><div class="in">
+        <div class="pid">P02 · SURROGATE MODELING</div>
         <h3>Neural network surrogate for airfoil flows</h3>
         <p>About 14,000× faster than CFD, with drag within 0.4% on airfoil shapes the model never saw.</p>
         <div class="tags"><span>OpenFOAM</span><span>k-ω SST</span><span>Machine learning</span></div>
+        <span class="more">Read the report →</span>
       </div></a>
-      <a class="card" href="#p03"><div class="strip s3"></div><div class="in">
-        <div class="id">P03 · INDOOR AIR QUALITY</div>
+      <a class="card" href="/projects/subway-ventilation/"><div class="strip s3"></div><div class="in">
+        <div class="pid">P03 · INDOOR AIR QUALITY</div>
         <h3>Subway cabin ventilation</h3>
         <p>CO2 and PM2.5 transport inside an R62A subway car across occupancy scenarios. Results held until release.</p>
         <div class="tags"><span>OpenFOAM</span><span>RANS / URANS / LES</span><span>Species transport</span></div>
+        <span class="more">Read the report →</span>
       </div></a>
-      <a class="card" href="#p04"><div class="strip s4"></div><div class="in">
-        <div class="id">P04 · STATE ESTIMATION</div>
+      <a class="card" href="/projects/racing-slam/"><div class="strip s4"></div><div class="in">
+        <div class="pid">P04 · STATE ESTIMATION</div>
         <h3>Graph SLAM for autonomous racing</h3>
         <p>3× faster processing and 40% higher mapping accuracy than EKF SLAM on recorded track runs.</p>
         <div class="tags"><span>Graph SLAM</span><span>EKF SLAM</span><span>MCAP</span></div>
+        <span class="more">Read the report →</span>
       </div></a>
-      <a class="card" href="#p05"><div class="strip s5"></div><div class="in">
-        <div class="id">P05 · EXTERNAL AERODYNAMICS</div>
+      <a class="card" href="/projects/golf-ball-magnus/"><div class="strip s5"></div><div class="in">
+        <div class="pid">P05 · EXTERNAL AERODYNAMICS</div>
         <h3>Magnus effect on a spinning golf ball</h3>
         <p>RANS and URANS lift generation at 3,000 to 6,000 RPM on a 477k cell mesh.</p>
         <div class="tags"><span>ANSYS Fluent</span><span>RANS / URANS</span></div>
+        <span class="more">Open the project →</span>
       </div></a>
-      <a class="card" href="#p06"><div class="strip s6"></div><div class="in">
-        <div class="id">P06 · FLOW CONTROL</div>
+      <a class="card" href="/projects/vortex-generators/"><div class="strip s6"></div><div class="in">
+        <div class="pid">P06 · FLOW CONTROL</div>
         <h3>Vortex generators on a NACA 2412</h3>
         <p>Clean and vortex generator configurations across a 0 to 20 degree sweep, with adjoint based shape optimization.</p>
         <div class="tags"><span>ANSYS Fluent</span><span>k-ω SST</span><span>Adjoint</span></div>
+        <span class="more">Open the project →</span>
       </div></a>
-      <a class="card" href="#p07"><div class="strip s7"></div><div class="in">
-        <div class="id">P07 · COMPRESSIBLE FLOW</div>
+      <a class="card" href="/projects/flash-split-cell/"><div class="strip s7"></div><div class="in">
+        <div class="pid">P07 · COMPRESSIBLE FLOW</div>
         <h3>Split-Cell validation in FLASH</h3>
         <p>Validation of an algorithm that suppresses spurious expansion fans in supersonic CFD.</p>
         <div class="tags"><span>FLASH code</span><span>Supersonic</span></div>
+        <span class="more">Open the project →</span>
       </div></a>
-      <a class="card" href="#p08"><div class="strip s8"></div><div class="in">
-        <div class="id">P08 · TURBULENCE</div>
+      <a class="card" href="/projects/channel-flow/"><div class="strip s8"></div><div class="in">
+        <div class="pid">P08 · TURBULENCE</div>
         <h3>Turbulent channel flow analysis</h3>
         <p>Reynolds stress budgets and inner and outer scaling from DNS and LES channel data.</p>
         <div class="tags"><span>DNS / LES data</span><span>Python</span></div>
+        <span class="more">Open the project →</span>
       </div></a>
     </div>
   </div>
 </section>
 
-<section id="reports">
+<section class="about">
   <div class="wrap">
-    <div class="sec-head"><span class="num">02</span><h2>Reports</h2></div>
-    <p class="sec-intro">In the specification blocks, <span class="mono">n/a</span> means the field does not apply, <span class="mono">withheld</span> means the value waits on release, and <span class="mono">not yet reported</span> means the write up is still in progress.</p>
-
-    <article class="report" id="p01">
-      <div class="id">P01</div>
-      <h3>Left atrium shape and wall thickness model</h3>
-      <div class="meta">Cardiovascular Biomechanics Research Lab, Columbia · Advisor Prof. Vijay Vedula · 2026 to present</div>
-      <dl class="spec">
-        <div><dt>Solver</dt><dd>svMultiPhysics (Laplace problems), TetGen and MMG meshing, Gaussian process registration in Python (NumPy), Scalismo for early builds</dd></div>
-        <div><dt>Mesh</dt><dd>60,437 node template surface; about 1.7 M tetrahedra per simulation ready atrium, 0 inverted elements</dd></div>
-        <div><dt>Physics</dt><dd>Laplace field line wall thickness, universal atrial coordinates, PCA shape and thickness statistics, Laplace-Dirichlet fibers</dd></div>
-        <div><dt>Compute</dt><dd>Columbia Ginsburg HPC cluster, SLURM batch jobs</dd></div>
-        <div><dt>Validation</dt><dd>Leave one out generalization 1.03 mm, median surface error 0.83 mm (46 shapes); anatomy aware checks on appendage coverage and self intersection</dd></div>
-      </dl>
-      <div class="imrc">
-        <div>
-          <h4>Introduction</h4>
-          <p>Simulation studies of atrial fibrillation need many realistic atrial geometries, but patient cohorts are small, and widely used left atrial shape models build the wall with a uniform dilation. The goal is a generative model that expands about 50 segmented atria into a large synthetic cohort, each atrium carrying its own spatially varying wall thickness and ready for simulation.</p>
-          <h4>Method</h4>
-          <ul>
-            <li>Wall thickness measured as the arc length of Laplace field lines through a tetrahedral wall mesh, traced from every endocardial vertex.</li>
-            <li>Thickness resampled on a 128 × 128 grid in universal atrial coordinates, then PCA across the cohort.</li>
-            <li>A part based registration I developed: the appendage maps one to one onto a unit disk and each pulmonary vein sleeve onto an annulus, so those parts of every registered shape are the patient's own surface.</li>
-            <li>Shape and thickness combined in one statistical model. The wall is grown along Laplace field lines instead of a normal offset, so it cannot fold through itself.</li>
-            <li>An automatic chain turns each generated shape into a meshed, fiber annotated atrium.</li>
-          </ul>
-        </div>
-        <div>
-          <h4>Result</h4>
-          <table class="res">
-            <tr><th>Measure</th><th>Before</th><th>After</th></tr>
-            <tr><td>Appendage area left uncovered (median)</td><td>49%</td><td class="v">0%</td></tr>
-            <tr><td>Registrations that self intersect</td><td>43 of 47</td><td class="v">6 of 46</td></tr>
-            <tr><td>Folded wall triangles (median, 100 samples)</td><td>4.21%</td><td class="v">0.038%</td></tr>
-          </table>
-          <p>Measured thickness spans about 1 to 6 mm with a cohort mean of 2.9 mm. The leading thickness mode holds about 58% of the variance and 13 modes reach 90%. The baseline in the table is a closest point Gaussian process pipeline re-implemented on the same cohort.</p>
-          <h4>Conclusion</h4>
-          <p>A surface distance metric can look excellent while the anatomy is wrong, so correspondence has to be checked on anatomical features. Mapping each part through its own parameterization fixes the appendage and vein correspondence that a single smooth deformation cannot. Next, the synthetic cohort feeds electrophysiology, mechanics, and flow simulations, and surrogate models built on them.</p>
-        </div>
-      </div>
-      <div class="note">No patient images or geometries are shown on this page.</div>
-    </article>
-
-    <article class="report" id="p02">
-      <div class="id">P02</div>
-      <h3>Neural network surrogate for 2D airfoil flows</h3>
-      <div class="meta">Independent project · 2026</div>
-      <dl class="spec">
-        <div><dt>Solver</dt><dd>OpenFOAM</dd></div>
-        <div><dt>Mesh</dt><dd>not yet reported</dd></div>
-        <div><dt>Physics</dt><dd>Steady RANS, k-ω SST, 2D NACA airfoils</dd></div>
-        <div><dt>Compute</dt><dd>not yet reported</dd></div>
-        <div><dt>Validation</dt><dd>NACA 0012 checked against the NASA Turbulence Modeling Resource before any training data was generated</dd></div>
-      </dl>
-      <div class="imrc">
-        <div>
-          <h4>Introduction</h4>
-          <p>A RANS solve per design point is too slow for early design loops. This project builds the full pipeline for a data driven alternative, from my own simulations to a trained surrogate.</p>
-          <h4>Method</h4>
-          <ul>
-            <li>A validation gate first: the solver setup had to reproduce the NACA 0012 reference case before it was allowed to generate data.</li>
-            <li>Training data from my own OpenFOAM RANS runs across NACA airfoil shapes and angles of attack.</li>
-            <li>Two training data designs compared: an organized grid in which each camber runs 0 to 12 degrees, and random combinations drawn from a wider range of foils and angles.</li>
-          </ul>
-        </div>
-        <div>
-          <h4>Result</h4>
-          <table class="res">
-            <tr><th>Measure</th><th>Value</th></tr>
-            <tr><td>Speed relative to CFD</td><td class="v">about 14,000×</td></tr>
-            <tr><td>Drag error, unseen shapes</td><td class="v">within 0.4%</td></tr>
-            <tr><td>Wall region flow fields, unseen shapes</td><td class="v">within 2 to 5%</td></tr>
-          </table>
-          <h4>Conclusion</h4>
-          <p>The surrogate is only as trustworthy as the data behind it, which is why the reference validation comes before data generation. The same approach, simulate first and then learn, is where my subway and cardiac work is heading.</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="report" id="p03">
-      <div class="id">P03</div>
-      <h3>Subway cabin ventilation</h3>
-      <div class="meta">Columbia University · Advisors Prof. Marco Giometto and Prof. Sharon Di · 2026 to present</div>
-      <dl class="spec">
-        <div><dt>Solver</dt><dd>OpenFOAM</dd></div>
-        <div><dt>Mesh</dt><dd>withheld</dd></div>
-        <div><dt>Physics</dt><dd>RANS, URANS, and LES; species transport for CO2; discrete phase modeling for PM2.5</dd></div>
-        <div><dt>Compute</dt><dd>withheld</dd></div>
-        <div><dt>Validation</dt><dd>Comparison with experiment in progress</dd></div>
-      </dl>
-      <div class="imrc">
-        <div>
-          <h4>Introduction</h4>
-          <p>Air quality inside a crowded subway car depends on how the ventilation flow moves CO2 and fine particles around passengers. This study simulates that transport inside an NYC MTA R62A car and supports a National Science Foundation Smart and Connected Communities proposal.</p>
-          <h4>Method</h4>
-          <ul>
-            <li>Built a near accurate cabin geometry from my own measurements of seat heights and air conditioning locations.</li>
-            <li>Constructed seated and standing mannequins to represent occupancy scenarios.</li>
-            <li>Ran the flow fields across the occupancy scenarios, then the CO2 and PM2.5 transport cases on top of them.</li>
-          </ul>
-        </div>
-        <div>
-          <h4>Result</h4>
-          <p>Results are withheld until they are compared with experiment and released by the project.</p>
-          <h4>Conclusion</h4>
-          <p>The next phase is a surrogate model of the cabin flow that covers a range of ventilation settings and asymmetric occupancy, a direction I proposed and the group adopted.</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="report" id="p04">
-      <div class="id">P04</div>
-      <h3>Graph SLAM for autonomous racing</h3>
-      <div class="meta">Columbia Autonomous Racing · Cofounder and State Estimation Lead · Nov 2025 to present</div>
-      <dl class="spec">
-        <div><dt>Solver</dt><dd>Graph SLAM and EKF SLAM prototypes in Python</dd></div>
-        <div><dt>Mesh</dt><dd>n/a</dd></div>
-        <div><dt>Physics</dt><dd>Landmark based mapping and localization on cone marked tracks</dd></div>
-        <div><dt>Compute</dt><dd>not yet reported</dd></div>
-        <div><dt>Validation</dt><dd>Side by side benchmark on streamed MCAP logs from straight line acceleration and skid pad runs</dd></div>
-      </dl>
-      <div class="imrc">
-        <div>
-          <h4>Introduction</h4>
-          <p>An autonomous race car has to map the cones that mark the track and localize itself against them fast enough to drive at speed. As state estimation lead I had to choose the estimator the team would build on.</p>
-          <h4>Method</h4>
-          <ul>
-            <li>Prototyped both algorithms on the same streamed data, each with its own configuration file for parameter tuning.</li>
-            <li>Benchmarked estimated paths, velocity vectors, and cone maps side by side.</li>
-          </ul>
-        </div>
-        <div>
-          <h4>Result</h4>
-          <table class="res">
-            <tr><th>Measure</th><th>Graph SLAM against EKF SLAM</th></tr>
-            <tr><td>Processing speed</td><td class="v">3× faster</td></tr>
-            <tr><td>Mapping accuracy</td><td class="v">40% higher</td></tr>
-          </table>
-          <h4>Conclusion</h4>
-          <p>The benchmark guided the architecture: Graph SLAM builds the map on the first lap, and a UKF localizes against it from the second lap onward. A C++ infrastructure for the racing stack is in design.</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="report" id="p05">
-      <div class="id">P05</div>
-      <h3>Magnus effect on a spinning golf ball</h3>
-      <div class="meta">Independent project</div>
-      <dl class="spec">
-        <div><dt>Solver</dt><dd>ANSYS Fluent, Student license</dd></div>
-        <div><dt>Mesh</dt><dd>477k cells, y+ of roughly 7 to 8</dd></div>
-        <div><dt>Physics</dt><dd>RANS and URANS, spin rates 3,000 to 6,000 RPM</dd></div>
-        <div><dt>Compute</dt><dd>not yet reported</dd></div>
-        <div><dt>Validation</dt><dd>not yet reported</dd></div>
-      </dl>
-      <p>A study of how spin generates lift on a golf ball, run on a 477k cell mesh with wall resolution held at y+ of roughly 7 to 8, in the buffer layer. A full write up with results is in progress.</p>
-    </article>
-
-    <article class="report" id="p06">
-      <div class="id">P06</div>
-      <h3>Vortex generators on a NACA 2412 airfoil</h3>
-      <div class="meta">Independent project</div>
-      <dl class="spec">
-        <div><dt>Solver</dt><dd>ANSYS Fluent</dd></div>
-        <div><dt>Mesh</dt><dd>not yet reported</dd></div>
-        <div><dt>Physics</dt><dd>Steady RANS and URANS, k-ω SST, angle of attack 0 to 20 degrees</dd></div>
-        <div><dt>Compute</dt><dd>not yet reported</dd></div>
-        <div><dt>Validation</dt><dd>not yet reported</dd></div>
-      </dl>
-      <p>A comparison of clean and vortex generator configurations across the full angle of attack sweep, with adjoint based shape optimization. A full write up with results is in progress.</p>
-    </article>
-
-    <article class="report" id="p07">
-      <div class="id">P07</div>
-      <h3>Split-Cell validation in FLASH</h3>
-      <div class="meta">FLASH Center, University of Rochester · Undergraduate Researcher · May to Aug 2024</div>
-      <dl class="spec">
-        <div><dt>Solver</dt><dd>FLASH code, modified for airfoil simulations</dd></div>
-        <div><dt>Mesh</dt><dd>not yet reported</dd></div>
-        <div><dt>Physics</dt><dd>Supersonic flow over airfoils, laminar</dd></div>
-        <div><dt>Compute</dt><dd>not yet reported</dd></div>
-        <div><dt>Validation</dt><dd>Before and after comparison across freestream speeds and angles of attack</dd></div>
-      </dl>
-      <p>I modified the FLASH code to run airfoil cases that test a new Split-Cell algorithm, which suppresses spurious Prandtl-Meyer expansion fans in supersonic CFD. Visualizing the aerodynamic response before and after the algorithm showed that it works on laminar flows. I presented the validation method and findings to the Physics Department faculty, and the method and hypothesis were adopted as a benchmark.</p>
-    </article>
-
-    <article class="report" id="p08">
-      <div class="id">P08</div>
-      <h3>Turbulent channel flow analysis</h3>
-      <div class="meta">Analysis project</div>
-      <dl class="spec">
-        <div><dt>Solver</dt><dd>n/a, analysis of existing DNS and LES datasets</dd></div>
-        <div><dt>Mesh</dt><dd>n/a</dd></div>
-        <div><dt>Physics</dt><dd>Turbulent channel flow, Reynolds stress transport</dd></div>
-        <div><dt>Compute</dt><dd>n/a</dd></div>
-        <div><dt>Validation</dt><dd>Reference: Pope, Turbulent Flows</dd></div>
-      </dl>
-      <p>An analysis of Reynolds stress tensor budgets and of inner and outer scaling behavior in channel flow data, following Pope.</p>
-    </article>
-  </div>
-</section>
-
-<section id="experience">
-  <div class="wrap">
-    <div class="sec-head"><span class="num">03</span><h2>Experience</h2></div>
-
-    <div class="xp"><div class="when">Jan 2026 to present</div><div>
-      <h3>Graduate Researcher</h3>
-      <div class="org">Cardiovascular Biomechanics Research Lab, Columbia University · Prof. Vijay Vedula</div>
-      <p>Patient specific left atrium simulation pipeline, from segmented patient images to a synthetic cohort with variable wall thickness.</p>
-    </div></div>
-
-    <div class="xp"><div class="when">2026 to present</div><div>
-      <h3>Graduate Researcher</h3>
-      <div class="org">Urban Subway Cabin Ventilation Study, Columbia University · Prof. Marco Giometto and Prof. Sharon Di</div>
-      <p>RANS, URANS, and LES of CO2 and PM2.5 dispersion in a subway car, in OpenFOAM.</p>
-    </div></div>
-
-    <div class="xp"><div class="when">Nov 2025 to present</div><div>
-      <h3>Cofounder and State Estimation Lead</h3>
-      <div class="org">Columbia Autonomous Racing</div>
-      <p>Lead the state estimation subteam. Benchmarked Graph SLAM and EKF SLAM to guide the team's mapping and localization architecture.</p>
-    </div></div>
-
-    <div class="xp"><div class="when">From May 2025</div><div>
-      <h3>Computational Fluid Dynamics Engineer</h3>
-      <div class="org">Ulive Industrial Co., Ltd. · Zhejiang, China</div>
-      <p>Internal flow analysis of air hair styling products in ANSYS Fluent, reducing development time by 66% and removing physical prototype costs. Trained mechanical design engineers on CFD workflows.</p>
-    </div></div>
-
-    <div class="xp"><div class="when">May to Aug 2024</div><div>
-      <h3>Undergraduate Researcher, Computational Physics</h3>
-      <div class="org">FLASH Center, University of Rochester</div>
-      <p>Validated a new Split-Cell algorithm for supersonic CFD.</p>
-    </div></div>
-
-    <div class="xp"><div class="when">Summers 2022 and 2023</div><div>
-      <h3>Quantitative Research Analyst Intern</h3>
-      <div class="org">Global Time Investment (2023) · Allied Millennial Partners (2022)</div>
-      <p>Statistical and numerical modeling on financial data: multi factor models, LSTM and least squares prediction with out of sample testing, and time series stationarity tests.</p>
-    </div></div>
-
-    <div class="sec-head" style="margin-top:56px"><span class="num">04</span><h2>Education and skills</h2></div>
-
-    <div class="xp"><div class="when">Aug 2025 to May 2027</div><div>
-      <h3>M.S., Mechanical Engineering</h3>
-      <div class="org">Columbia University · Advanced Master's Research program</div>
-      <p>Advanced Fluid Mechanics, Computational Fluid Dynamics, Aerodynamics, Turbulence Modeling, Solid Biomechanics, Data Science and Machine Learning, Finite Element Methods, Numerical Methods.</p>
-    </div></div>
-    <div class="xp"><div class="when">Aug 2021 to May 2025</div><div>
-      <h3>B.S., Physics, Minor in Economics</h3>
-      <div class="org">University of Rochester · Dean's List</div>
-    </div></div>
-
-    <div class="cols" style="margin-top:36px">
-      <div class="skill"><h4>Simulation</h4><p>OpenFOAM, ANSYS Fluent, FLASH code, svMultiPhysics. RANS, URANS, LES, DNS analysis, species transport, discrete phase modeling.</p></div>
-      <div class="skill"><h4>Geometry and meshing</h4><p>Scalismo, TetGen, MMG, 3D Slicer, Meshmixer, trimesh, PyVista, CAD.</p></div>
-      <div class="skill"><h4>Machine learning</h4><p>TensorFlow, Scikit-learn, graph neural networks, LSTM, surrogate modeling.</p></div>
-      <div class="skill"><h4>State estimation</h4><p>Graph SLAM, EKF SLAM, GTSAM, iSAM2, MCAP.</p></div>
-      <div class="skill"><h4>Programming</h4><p>Python, MATLAB, R, Bash, SQL, LaTeX. Linux and SLURM clusters.</p></div>
-      <div class="skill"><h4>Languages</h4><p>English, Mandarin, Cantonese.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="about" class="about">
-  <div class="wrap">
-    <div class="sec-head"><span class="num">05</span><h2>About</h2></div>
+    <div class="sec-head"><span class="num">02</span><h2>Background</h2></div>
     <p>I trained as a physicist at the University of Rochester and moved into mechanical engineering at Columbia, where I am completing my M.S. through May 2027 on the Advanced Master's Research program.</p>
-    <p>The thread through my work is the same in every project: run a simulation I can defend, then build a faster model that learns from it. That holds for an airfoil in OpenFOAM, a left atrium on an HPC cluster, the air inside a subway car, and a race car finding its way around cones.</p>
-    <p>I am based in Long Island City, Queens.</p>
-    <div class="contact">
-      <a class="btn solid" href="mailto:sh3874@columbia.edu">sh3874@columbia.edu</a>
-      <a class="btn" href="https://www.linkedin.com/in/kevinhongsh" rel="noopener">LinkedIn</a>
-      <a class="btn" href="cv.pdf">CV (PDF)</a>
+    <div class="cta">
+      <a class="btn" href="/experience/">Experience and skills</a>
+      <a class="btn" href="/about/">About and contact</a>
     </div>
   </div>
 </section>
@@ -531,88 +134,9 @@ footer{padding:28px 0 40px;font-family:var(--mono);font-size:11.5px;color:var(--
 </main>
 
 <footer>
-  <div class="wrap">Kevin (Shenghao) Hong · New York · Updated December 2026</div>
+  <div class="wrap">Kevin (Shenghao) Hong · New York · <a href="mailto:sh3874@columbia.edu">sh3874@columbia.edu</a> · <a href="https://www.linkedin.com/in/kevinhongsh" rel="noopener">LinkedIn</a></div>
 </footer>
 
-<script>
-(function(){
-  var c=document.getElementById('field'); if(!c||!c.getContext) return;
-  var ctx=c.getContext('2d'), hero=c.parentElement;
-  var W=0,H=0,dpr=1,parts=[],running=false,visible=true,raf=0,t=0;
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // teal sequential ramp, mist to deep
-  var ramp=[[221,227,225],[140,193,185],[70,128,127],[42,95,98]];
-  function color(s){ // s in 0..1
-    s=Math.max(0,Math.min(1,s))*(ramp.length-1);
-    var i=Math.min(ramp.length-2,Math.floor(s)),f=s-i,a=ramp[i],b=ramp[i+1];
-    return 'rgb('+Math.round(a[0]+(b[0]-a[0])*f)+','+Math.round(a[1]+(b[1]-a[1])*f)+','+Math.round(a[2]+(b[2]-a[2])*f)+')';
-  }
-  // synthetic field: uniform stream plus a few regularized vortices
-  var vort=[{x:.62,y:.30,g:1.0},{x:.80,y:.68,g:-0.9},{x:.42,y:.74,g:0.6},{x:.93,y:.22,g:-0.5}];
-  function vel(x,y,time){
-    var u=0.55,v=0,L=Math.min(W,H),rc=0.16*L;
-    for(var k=0;k<vort.length;k++){
-      var q=vort[k];
-      var cx=(q.x+0.02*Math.sin(time*0.0004+k*1.7))*W, cy=(q.y+0.03*Math.cos(time*0.0003+k))*H;
-      var dx=x-cx,dy=y-cy,r2=dx*dx+dy*dy+1e-6;
-      var s=q.g*90*(1-Math.exp(-r2/(rc*rc)))/r2*L*0.012;
-      u+=-dy*s; v+=dx*s;
-    }
-    return [u,v];
-  }
-  function seed(p,anywhere){
-    p.x=anywhere?Math.random()*W:(Math.random()<0.7?0:Math.random()*W);
-    p.y=Math.random()*H; p.life=120+Math.random()*260;
-  }
-  function size(){
-    dpr=Math.min(window.devicePixelRatio||1,2);
-    W=hero.clientWidth; H=hero.clientHeight;
-    c.width=Math.round(W*dpr); c.height=Math.round(H*dpr);
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    ctx.fillStyle='#FFFFFF'; ctx.fillRect(0,0,W,H);
-    var n=Math.round(Math.min(700,Math.max(220,W*H/1500)));
-    parts=[]; for(var i=0;i<n;i++){var p={};seed(p,true);parts.push(p);}
-    if(reduce) still();
-  }
-  function step(){
-    raf=0; if(!running) return;
-    t+=16;
-    ctx.fillStyle='rgba(255,255,255,0.09)'; ctx.fillRect(0,0,W,H);
-    ctx.lineWidth=1.1; ctx.lineCap='round';
-    for(var i=0;i<parts.length;i++){
-      var p=parts[i], w=vel(p.x,p.y,t), sp=Math.sqrt(w[0]*w[0]+w[1]*w[1]);
-      var nx=p.x+w[0]*1.6, ny=p.y+w[1]*1.6;
-      ctx.strokeStyle=color((sp-0.25)/1.6);
-      ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(nx,ny); ctx.stroke();
-      p.x=nx; p.y=ny; p.life--;
-      if(p.life<0||nx<-4||nx>W+4||ny<-4||ny>H+4) seed(p,false);
-    }
-    raf=requestAnimationFrame(step);
-  }
-  function still(){ // static streamlines for reduced motion
-    ctx.fillStyle='#FFFFFF'; ctx.fillRect(0,0,W,H); ctx.lineWidth=1;
-    for(var j=0;j<70;j++){
-      var x=Math.random()*W,y=Math.random()*H;
-      for(var k=0;k<160;k++){
-        var w=vel(x,y,0), sp=Math.sqrt(w[0]*w[0]+w[1]*w[1]), nx=x+w[0]*2, ny=y+w[1]*2;
-        ctx.strokeStyle=color((sp-0.25)/1.6);
-        ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(nx,ny); ctx.stroke();
-        x=nx; y=ny; if(x<0||x>W||y<0||y>H) break;
-      }
-    }
-  }
-  function sync(){
-    var should=!reduce&&visible&&!document.hidden;
-    if(should&&!running){running=true; if(!raf) raf=requestAnimationFrame(step);}
-    else if(!should){running=false;}
-  }
-  var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(hero.clientWidth!==W||Math.abs(hero.clientHeight-H)>2){size();sync();}},150);});
-  document.addEventListener('visibilitychange',sync);
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(e){visible=e[0].isIntersecting;sync();},{threshold:0}).observe(hero);
-  }
-  size(); sync();
-})();
-</script>
+<script src="/assets/field.js" defer></script>
 </body>
 </html>

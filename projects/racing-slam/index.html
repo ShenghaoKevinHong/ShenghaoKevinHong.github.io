@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Graph SLAM for autonomous racing | Kevin Hong</title>
+<meta name="description" content="Benchmark of Graph SLAM against EKF SLAM for Columbia Autonomous Racing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/">Kevin Hong</a>
+    <nav aria-label="Site">
+      <a href="/#projects" aria-current="page">Projects</a>
+      <a href="/experience/">Experience</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap page">
+  <a class="back mono" href="/#projects">← All projects</a>
+  <div class="band s4"></div>
+  <div class="pid">P04 · STATE ESTIMATION</div>
+  <h1>Graph SLAM for autonomous racing</h1>
+  <div class="meta">Columbia Autonomous Racing · Cofounder and State Estimation Lead · Nov 2025 to present</div>
+  <dl class="spec">
+    <div><dt>Solver</dt><dd>Graph SLAM and EKF SLAM prototypes in Python</dd></div>
+    <div><dt>Mesh</dt><dd>n/a</dd></div>
+    <div><dt>Physics</dt><dd>Landmark based mapping and localization on cone marked tracks</dd></div>
+    <div><dt>Compute</dt><dd>not yet reported</dd></div>
+    <div><dt>Validation</dt><dd>Side by side benchmark on streamed MCAP logs from straight line acceleration and skid pad runs</dd></div>
+  </dl>
+  <div class="imrc">
+    <div>
+      <h2>Introduction</h2>
+      <p>An autonomous race car has to map the cones that mark the track and localize itself against them fast enough to drive at speed. As state estimation lead I had to choose the estimator the team would build on.</p>
+      <h2>Method</h2>
+      <ul>
+        <li>Prototyped both algorithms on the same streamed data, each with its own configuration file for parameter tuning.</li>
+        <li>Benchmarked estimated paths, velocity vectors, and cone maps side by side.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Result</h2>
+      <table class="res">
+        <tr><th>Measure</th><th>Graph SLAM against EKF SLAM</th></tr>
+        <tr><td>Processing speed</td><td class="v">3× faster</td></tr>
+        <tr><td>Mapping accuracy</td><td class="v">40% higher</td></tr>
+      </table>
+      <h2>Conclusion</h2>
+      <p>The benchmark guided the architecture: Graph SLAM builds the map on the first lap, and a UKF localizes against it from the second lap onward. A C++ infrastructure for the racing stack is in design.</p>
+    </div>
+  </div>
+  <div class="ph">Estimated paths and cone maps will be added here.</div>
+  <nav class="pager" aria-label="More projects">
+    <a href="/projects/subway-ventilation/">← Previous: Subway ventilation</a>
+    <a href="/projects/golf-ball-magnus/">Next: Golf ball Magnus effect →</a>
+  </nav>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">Kevin (Shenghao) Hong · New York · <a href="mailto:sh3874@columbia.edu">sh3874@columbia.edu</a> · <a href="https://www.linkedin.com/in/kevinhongsh" rel="noopener">LinkedIn</a></div>
+</footer>
+</body>
+</html>

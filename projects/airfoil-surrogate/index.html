@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Neural network surrogate for 2D airfoil flows | Kevin Hong</title>
+<meta name="description" content="A neural network surrogate for 2D NACA airfoil flows trained on my own OpenFOAM RANS simulations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/">Kevin Hong</a>
+    <nav aria-label="Site">
+      <a href="/#projects" aria-current="page">Projects</a>
+      <a href="/experience/">Experience</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap page">
+  <a class="back mono" href="/#projects">← All projects</a>
+  <div class="band s2"></div>
+  <div class="pid">P02 · SURROGATE MODELING</div>
+  <h1>Neural network surrogate for 2D airfoil flows</h1>
+  <div class="meta">Independent project · 2026</div>
+  <dl class="spec">
+    <div><dt>Solver</dt><dd>OpenFOAM</dd></div>
+    <div><dt>Mesh</dt><dd>not yet reported</dd></div>
+    <div><dt>Physics</dt><dd>Steady RANS, k-ω SST, 2D NACA airfoils</dd></div>
+    <div><dt>Compute</dt><dd>not yet reported</dd></div>
+    <div><dt>Validation</dt><dd>NACA 0012 checked against the NASA Turbulence Modeling Resource before any training data was generated</dd></div>
+  </dl>
+  <div class="imrc">
+    <div>
+      <h2>Introduction</h2>
+      <p>A RANS solve per design point is too slow for early design loops. This project builds the full pipeline for a data driven alternative, from my own simulations to a trained surrogate.</p>
+      <h2>Method</h2>
+      <ul>
+        <li>A validation gate first: the solver setup had to reproduce the NACA 0012 reference case before it was allowed to generate data.</li>
+        <li>Training data from my own OpenFOAM RANS runs across NACA airfoil shapes and angles of attack.</li>
+        <li>Two training data designs compared: an organized grid in which each camber runs 0 to 12 degrees, and random combinations drawn from a wider range of foils and angles.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Result</h2>
+      <table class="res">
+        <tr><th>Measure</th><th>Value</th></tr>
+        <tr><td>Speed relative to CFD</td><td class="v">about 14,000×</td></tr>
+        <tr><td>Drag error, unseen shapes</td><td class="v">within 0.4%</td></tr>
+        <tr><td>Wall region flow fields, unseen shapes</td><td class="v">within 2 to 5%</td></tr>
+      </table>
+      <h2>Conclusion</h2>
+      <p>The surrogate is only as trustworthy as the data behind it, which is why the reference validation comes before data generation. The same approach, simulate first and then learn, is where my subway and cardiac work is heading.</p>
+    </div>
+  </div>
+  <div class="ph">Flow field comparisons and error maps will be added here.</div>
+  <nav class="pager" aria-label="More projects">
+    <a href="/projects/left-atrium/">← Previous: Left atrium model</a>
+    <a href="/projects/subway-ventilation/">Next: Subway ventilation →</a>
+  </nav>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">Kevin (Shenghao) Hong · New York · <a href="mailto:sh3874@columbia.edu">sh3874@columbia.edu</a> · <a href="https://www.linkedin.com/in/kevinhongsh" rel="noopener">LinkedIn</a></div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Subway cabin ventilation | Kevin Hong</title>
+<meta name="description" content="CFD study of CO2 and PM2.5 transport inside an R62A subway car in OpenFOAM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/">Kevin Hong</a>
+    <nav aria-label="Site">
+      <a href="/#projects" aria-current="page">Projects</a>
+      <a href="/experience/">Experience</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap page">
+  <a class="back mono" href="/#projects">← All projects</a>
+  <div class="band s3"></div>
+  <div class="pid">P03 · INDOOR AIR QUALITY</div>
+  <h1>Subway cabin ventilation</h1>
+  <div class="meta">Columbia University · Advisors Prof. Marco Giometto and Prof. Sharon Di · 2026 to present</div>
+  <dl class="spec">
+    <div><dt>Solver</dt><dd>OpenFOAM</dd></div>
+    <div><dt>Mesh</dt><dd>withheld</dd></div>
+    <div><dt>Physics</dt><dd>RANS, URANS, and LES; species transport for CO2; discrete phase modeling for PM2.5</dd></div>
+    <div><dt>Compute</dt><dd>withheld</dd></div>
+    <div><dt>Validation</dt><dd>Comparison with experiment in progress</dd></div>
+  </dl>
+  <div class="imrc">
+    <div>
+      <h2>Introduction</h2>
+      <p>Air quality inside a crowded subway car depends on how the ventilation flow moves CO2 and fine particles around passengers. This study simulates that transport inside an NYC MTA R62A car and supports a National Science Foundation Smart and Connected Communities proposal.</p>
+      <h2>Method</h2>
+      <ul>
+        <li>Built a near accurate cabin geometry from my own measurements of seat heights and air conditioning locations.</li>
+        <li>Constructed seated and standing mannequins to represent occupancy scenarios.</li>
+        <li>Ran the flow fields across the occupancy scenarios, then the CO2 and PM2.5 transport cases on top of them.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Result</h2>
+      <p>Results are withheld until they are compared with experiment and released by the project.</p>
+      <h2>Conclusion</h2>
+      <p>The next phase is a surrogate model of the cabin flow that covers a range of ventilation settings and asymmetric occupancy, a direction I proposed and the group adopted.</p>
+    </div>
+  </div>
+  <div class="ph">Figures will be added here once the results are released.</div>
+  <nav class="pager" aria-label="More projects">
+    <a href="/projects/airfoil-surrogate/">← Previous: Airfoil surrogate</a>
+    <a href="/projects/racing-slam/">Next: Graph SLAM for racing →</a>
+  </nav>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">Kevin (Shenghao) Hong · New York · <a href="mailto:sh3874@columbia.edu">sh3874@columbia.edu</a> · <a href="https://www.linkedin.com/in/kevinhongsh" rel="noopener">LinkedIn</a></div>
+</footer>
+</body>
+</html>

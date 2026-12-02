@@ -79,7 +79,7 @@ section{padding:72px 0;border-bottom:1px solid var(--mist)}
 .tags span{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--deep);border:1px solid var(--mist);padding:3px 7px}
 
 /* project pages */
-.page{padding:40px 0 72px}
+.page{padding-top:40px;padding-bottom:72px}
 .back{display:inline-block;text-decoration:none;margin-bottom:28px;color:var(--deep)}
 .band{height:10px;margin-bottom:28px}
 .page h1{font-size:clamp(36px,7vw,64px);margin:6px 0 8px}
